@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BusNow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-gray-900">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gray-800 border-b border-gray-700">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <a href="index.html" class="text-2xl font-extrabold" style="color: var(--brand-cyan);">
+                        <span class="font-black">Bus</span>Now Admin
+                    </a>
+                    <div>
+                        <a href="admin.html" class="text-sm font-semibold text-gray-300 px-3 py-2 border border-gray-600 rounded-full hover:bg-gray-700 transition">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow p-4 sm:p-6 lg:p-8">
+            <div class="max-w-7xl mx-auto space-y-8">
+
+                <!-- Top Row: Add Bus and Current Buses -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Add Bus Form -->
+                    <div class="lg:col-span-1 bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-xl font-semibold mb-4 text-white">Add New Bus</h2>
+                        <form id="add-bus-form" class="space-y-4">
+                            <div id="message-box"></div>
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300">Bus Operator Name</label>
+                                <input type="text" name="name" id="name" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="from_location" class="block text-sm font-medium text-gray-300">From</label>
+                                <input type="text" name="from_location" id="from_location" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="to_location" class="block text-sm font-medium text-gray-300">To</label>
+                                <input type="text" name="to_location" id="to_location" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="price" class="block text-sm font-medium text-gray-300">Price (₹)</label>
+                                <input type="number" name="price" id="price" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="bus_type" class="block text-sm font-medium text-gray-300">Bus Type</label>
+                                <select name="bus_type" id="bus_type" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md focus:outline-none focus:ring-2" style="--tw-ring-color: var(--brand-cyan);">
+                                    <option value="economy">Economy</option>
+                                    <option value="luxe">Luxe</option>
+                                    <option value="premium">Premium</option>
+                                </select>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-md font-bold focus:outline-none focus:ring-2" style="background-color: var(--brand-cyan); color: #111827; --tw-ring-color: var(--brand-cyan);">
+                                    Add Bus
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Current Buses List -->
+                    <div class="lg:col-span-2 bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-xl font-semibold mb-4 text-white">Current Buses</h2>
+                        <div id="bus-list-container" class="space-y-3">
+                            <!-- Bus list will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Row: Enquiries and Bookings -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- General Enquiries -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-xl font-semibold mb-4 text-white">General Enquiries</h2>
+                        <div id="enquiries-container" class="space-y-4">
+                            <!-- Enquiries list will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- All User Bookings -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-xl font-semibold mb-4 text-white">All User Bookings</h2>
+                        <div id="all-bookings-container" class="space-y-4">
+                            <!-- All bookings list will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <script src="scripts/dashboard.js"></script>
+</body>
+</html>
+

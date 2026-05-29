@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BusNow - Online Bus Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="min-h-screen">
+
+    <!-- Navbar -->
+    <header class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-extrabold" style="color: var(--brand-cyan);">
+                <span class="font-black">Bus</span>Now
+            </a>
+            <nav class="hidden md:flex space-x-6 text-gray-300 font-medium text-sm">
+                <a href="tickets.html" class="hover:text-white transition">Bus Tickets</a>
+                <a href="about.html" class="hover:text-white transition">Help</a>
+                <a href="bookings.html" class="hover:text-white transition">Manage Booking</a>
+                <a href="#our-buses" class="hover:text-white transition">Our Buses</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="admin.html" class="text-sm font-semibold px-3 py-1 border border-gray-600 rounded-full hover:bg-gray-700 transition hidden sm:inline-block text-gray-200">Admin Login</a>
+                <a href="register.html" class="text-sm font-semibold px-3 py-1 border border-gray-600 rounded-full hover:bg-gray-700 transition hidden sm:inline-block text-gray-200">Login / Signup</a>
+                <button id="menu-button" class="md:hidden p-2 text-gray-400 hover:text-white rounded-lg transition">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-gray-800 border-t border-gray-700">
+        <a href="tickets.html" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700">Bus Tickets</a>
+        <a href="about.html" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700">Help</a>
+        <a href="bookings.html" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700">Manage Booking</a>
+        <a href="#our-buses" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700">Our Buses</a>
+        <a href="admin.html" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700 border-t border-gray-700 mt-1">Admin Login</a>
+        <a href="register.html" class="block px-4 py-2 text-sm font-medium text-gray-300 hover:bg-gray-700">Login / Signup</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl font-extrabold text-white text-center mb-8">Book Bus Tickets Online</h1>
+            <div class="bg-gray-800 p-4 sm:p-6 lg:p-8 rounded-xl border border-gray-700" style="border-color: var(--brand-cyan);">
+                <form id="bus-search-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
+                    <!-- Form fields... -->
+                    <div class="md:col-span-4">
+                        <label for="from-location" class="block text-xs font-semibold text-gray-400 uppercase mb-1">From</label>
+                        <div class="relative flex items-center bg-gray-900 p-3 rounded-lg border border-gray-700">
+                            <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <input type="text" id="from-location" placeholder="City or Stop" required class="w-full text-lg font-semibold text-white bg-transparent focus:outline-none placeholder-gray-500">
+                        </div>
+                    </div>
+                    <div class="hidden md:flex md:col-span-1 justify-center items-center h-full">
+                        <button type="button" id="swap-button" class="p-2 bg-gray-800 border border-gray-600 rounded-full text-gray-300 hover:bg-gray-700 transition focus:outline-none" aria-label="Swap locations">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"></path></svg>
+                        </button>
+                    </div>
+                    <div class="md:col-span-4">
+                        <label for="to-location" class="block text-xs font-semibold text-gray-400 uppercase mb-1">To</label>
+                        <div class="relative flex items-center bg-gray-900 p-3 rounded-lg border border-gray-700">
+                            <svg class="w-5 h-5 mr-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                            <input type="text" id="to-location" placeholder="City or Stop" required class="w-full text-lg font-semibold text-white bg-transparent focus:outline-none placeholder-gray-500">
+                        </div>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="date-of-journey" class="block text-xs font-semibold text-gray-400 uppercase mb-1">Date</label>
+                        <div class="flex items-center bg-gray-900 p-3 rounded-lg border border-gray-700">
+                            <input type="date" id="date-of-journey" required class="w-full text-lg font-semibold text-white bg-transparent focus:outline-none">
+                        </div>
+                    </div>
+                    <div class="md:col-span-12 mt-4">
+                        <button type="submit" class="w-full py-4 text-xl font-bold rounded-xl shadow-lg transform transition hover:scale-[1.01] hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-offset-2" style="background-color: var(--brand-cyan); border-color: var(--brand-cyan); color: #111827;">SEARCH BUSES</button>
+                        <div id="message-box" class="mt-4 p-3 bg-blue-900 text-blue-200 rounded-lg text-sm hidden"></div>
+                    </div>
+                </form>
+            </div>
+            <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                    <div class="text-3xl mb-3" style="color: var(--brand-cyan);">🚌</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Largest Selection</h3>
+                    <p class="text-gray-400 text-sm">Over 3,500 operators and 2 lakh bus routes worldwide.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                    <div class="text-3xl mb-3" style="color: var(--brand-cyan);">🛡️</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">Super Secure</h3>
+                    <p class="text-gray-400 text-sm">Safe payment options and guaranteed data privacy.</p>
+                </div>
+                <div class="bg-gray-800 p-6 rounded-xl border border-gray-700">
+                    <div class="text-3xl mb-3" style="color: var(--brand-cyan);">🤝</div>
+                    <h3 class="font-bold text-lg mb-2 text-white">24/7 Support</h3>
+                    <p class="text-gray-400 text-sm">Dedicated customer service for hassle-free booking.</p>
+                </div>
+            </div>
+            <div id="our-buses" class="mt-16">
+                <h2 class="text-3xl font-extrabold text-white text-center mb-8">Our Buses</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <img src="images/bus1.jpg" alt="Sleeper Bus" class="rounded-lg w-full h-full object-cover">
+                    <img src="images/bus2.jpg" alt="Volvo AC Bus" class="rounded-lg w-full h-full object-cover">
+                    <img src="images/bus3.jpg" alt="Semi-Sleeper Bus" class="rounded-lg w-full h-full object-cover">
+                    <img src="images/bus4.jpg" alt="Luxury Coach" class="rounded-lg w-full h-full object-cover">
+                    <img src="images/bus5.jpg" alt="Electric Bus" class="rounded-lg w-full h-full object-cover">
+                    <img src="images/bus6.jpg" alt="Mini Bus" class="rounded-lg w-full h-full object-cover">
+                </div>
+            </div>
+            <div class="mt-16">
+                <h2 class="text-3xl font-extrabold text-white text-center mb-8">Find Us On The Map</h2>
+                <div class="map-container rounded-lg overflow-hidden border border-gray-700">
+                    <!-- UPDATED: Correct Google Maps Embed Link -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120584.75503819894!2d73.04257745814574!3d19.21379963038627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be79630d45283dd%3A0x110822e1a3853bcb!2sKalyan%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1665071855482!5m2!1sen!2sin" 
+                        width="100%" 
+                        height="450" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="mt-12 py-6 border-t border-gray-700 text-center text-sm text-gray-500">
+        <p>© 2025 BusNow Booking. All rights reserved.</p>
+    </footer>
+    <script src="scripts/script.js"></script>
+</body>
+</html>
+

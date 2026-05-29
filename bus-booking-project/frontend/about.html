@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - BusNow</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body class="bg-gray-900">
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-gray-800 border-b border-gray-700 sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex justify-between items-center h-16">
+                    <!-- Logo/Brand -->
+                    <a href="index.html" class="text-2xl font-extrabold" style="color: var(--brand-cyan);">
+                        <span class="font-black">Bus</span>Now
+                    </a>
+                    <!-- Back to Home Link -->
+                    <div>
+                        <a href="index.html" class="text-sm font-semibold text-gray-300 hover:text-white transition">← Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto">
+                
+                <!-- About Us Section -->
+                <div class="bg-gray-800 p-8 rounded-lg border border-gray-700">
+                    <h1 class="text-4xl font-extrabold text-white text-center mb-4">About BusNow</h1>
+                    <p class="text-lg text-gray-300 text-center max-w-2xl mx-auto">
+                        BusNow is a premier online bus ticketing platform, dedicated to making your travel experience simple, efficient, and affordable. Our mission is to connect cities and people by providing a seamless booking process from start to finish.
+                    </p>
+                </div>
+
+                <!-- Contact Us Section -->
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                    
+                    <!-- Contact Information -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-2xl font-bold text-white mb-4">Contact Information</h2>
+                        <div class="space-y-4 text-gray-300">
+                            <p class="flex items-start">
+                                <svg class="w-6 h-6 mr-3 text-cyan-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                <span>BusNow Headquarters,<br>Kalyan, Maharashtra, India</span>
+                            </p>
+                            <p class="flex items-center">
+                                <svg class="w-6 h-6 mr-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                                <span>+91 12345 67890</span>
+                            </p>
+                            <p class="flex items-center">
+                                <svg class="w-6 h-6 mr-3 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                <span>support@busnow.com</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                        <h2 class="text-2xl font-bold text-white mb-4">Send us a Message</h2>
+                        <form id="contact-form" class="space-y-4">
+                            <div id="form-message-box" class="text-sm"></div>
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
+                                <input type="text" id="name" name="name" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-300">Email Address</label>
+                                <input type="email" id="email" name="email" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800" style="--tw-ring-color: var(--brand-cyan);">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-sm font-medium text-gray-300">Message</label>
+                                <textarea id="message" name="message" rows="4" required class="mt-1 w-full px-3 py-2 bg-gray-900 border border-gray-700 rounded-md placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800" style="--tw-ring-color: var(--brand-cyan);"></textarea>
+                            </div>
+                            <div>
+                                <button type="submit" class="w-full justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-md font-bold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-gray-800" style="background-color: var(--brand-cyan); color: #111827; --tw-ring-color: var(--brand-cyan);">
+                                    Submit
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="mt-12 py-6 border-t border-gray-700 text-center text-sm text-gray-500">
+            <p>© 2025 BusNow Booking. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="scripts/contact.js"></script>
+</body>
+</html>
+
